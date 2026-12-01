@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Право в веб-дизайне – практика</title>
+<style>
+:root{
+  --navy:#12213D; --blue:#1F4E9A; --deep:#14305C; --sky:#9DBBE6;
+  --ink:#1B2436; --text:#3B475C; --muted:#6B7486; --line:#D5DAE1;
+  --soft:#ECEEF0; --bg:#F4F5F7; --red:#A3352B; --green:#2E6B4F; --amber:#8A5A0B;
+  --amber-bg:#FBF4E6; --red-bg:#F8ECEA; --green-bg:#EAF3EE; --blue-bg:#EEF3FB;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:16px/1.6 "Golos Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,h4{color:var(--ink);line-height:1.25;margin:0}
+h2{font-size:28px;margin-bottom:6px}
+h3{font-size:21px;margin:0 0 10px}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--blue)}
+code{font:14px/1.4 ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px;color:var(--ink)}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:6px}
+
+.hero{background:var(--navy);color:#fff;padding:52px 24px 40px}
+.hero .in{max-width:1040px;margin:0 auto}
+.hero h1{color:#fff;font-size:44px;font-weight:600;margin:0 0 14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 14px;font-size:14px;color:#E3E9F3}
+.badge.mode{background:#fff;color:var(--navy);font-weight:600;border-color:#fff}
+
+nav.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+nav.top .in{max-width:1040px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 16px}
+nav.top a{white-space:nowrap;text-decoration:none;color:var(--text);font-size:14px;padding:6px 12px;border-radius:6px}
+nav.top a:hover{background:var(--soft);color:var(--ink)}
+nav.top a b{color:var(--blue);font-weight:600;margin-right:4px}
+
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+section.part{background:#fff;border:1px solid var(--line);border-radius:12px;padding:32px 36px;margin:0 0 28px}
+.part-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+.part-head .lead{color:var(--muted);margin:4px 0 0}
+.time{flex:none;text-align:right}
+.time .min{font-size:26px;font-weight:600;color:var(--blue);line-height:1}
+.time .lbl{font-size:12px;color:var(--muted)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-size:14px;font-weight:500}
+.btn:hover{background:var(--deep)}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.btn.small{padding:5px 12px;font-size:13px}
+.time .btn{margin-top:8px}
+
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--ink);font-weight:600;font-size:14px}
+td.n{white-space:nowrap;color:var(--blue);font-weight:600;width:1%}
+.plan td:first-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--blue);font-weight:600}
+
+.box{border-radius:10px;padding:16px 20px;margin:14px 0}
+.box.info{background:var(--blue-bg);border-left:4px solid var(--blue)}
+.tnote{background:var(--amber-bg);border:1px solid #E8D3A8;border-left:5px solid var(--amber);border-radius:10px;padding:16px 20px;margin:18px 0}
+.tnote>.tl{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--amber);margin-bottom:8px}
+.tnote table{background:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:1px 8px;vertical-align:1px;white-space:nowrap}
+.tag.ok{background:var(--green-bg);color:var(--green)}
+.tag.no{background:var(--red-bg);color:var(--red)}
+.tag.mid{background:#F5E9CF;color:var(--amber)}
+
+.project{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
+.project div{border-top:1px solid var(--line);padding-top:8px}
+.project b{display:block;color:var(--ink);font-size:14px}
+
+.case{border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin:22px 0}
+.case-top{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}
+.case-no{font-size:40px;font-weight:600;color:var(--sky);line-height:1}
+.case-top .kicker{margin:0 0 2px}
+.case-top h3{margin:0}
+.q{background:var(--soft);border-radius:8px;padding:14px 18px 6px 18px;margin-top:16px}
+.q b.t{display:block;color:var(--ink);margin-bottom:6px}
+.vis{margin:16px 0}
+.vis-cap{font-size:13px;color:var(--muted);margin:6px 0 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.mk{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:50%;background:#D7263D;color:#fff;font:700 12px/1 "Golos Text",system-ui,sans-serif;padding:0 5px;margin:0 3px;vertical-align:middle;box-shadow:0 0 0 2px #fff;position:relative;z-index:6}
+.mk.abs{position:absolute;margin:0}
+
+/* ---------- quiz ---------- */
+.quiz ol{padding-left:0;list-style:none;counter-reset:q;margin:0}
+.quiz li.qq{counter-increment:q;border-top:1px solid var(--line);padding:14px 0 10px;margin:0}
+.quiz li.qq>p{font-weight:600;color:var(--ink);margin-bottom:8px}
+.quiz li.qq>p:before{content:counter(q) ". ";color:var(--blue)}
+.quiz label{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border-radius:6px;cursor:pointer;margin:2px 0;border:1px solid transparent}
+.quiz label:hover{background:var(--soft)}
+.quiz label input{margin-top:5px}
+.quiz label.right{background:var(--green-bg);border-color:#BFD9C9}
+.quiz label.wrong{background:var(--red-bg);border-color:#E7C3BE}
+.quiz li.done label{cursor:default}
+.quiz li.done label:hover{background:none}
+.quiz li.done label.right:hover{background:var(--green-bg)}
+.quiz li.done label.wrong:hover{background:var(--red-bg)}
+.quiz .ex{display:none;font-size:14.5px;background:var(--blue-bg);border-radius:6px;padding:8px 12px;margin-top:6px}
+.quiz .ex.show{display:block}
+.quiz .ex b{color:var(--ink)}
+.qbar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 0 0;margin-top:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.qbar .score{font-size:18px;font-weight:600;color:var(--ink)}
+.qbar .prog{flex:1;min-width:120px;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.qbar .prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+
+
+/* ---------- timer ---------- */
+#timer{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--navy);color:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 8px 28px rgba(0,0,0,.25);display:none;min-width:190px}
+#timer .tt{font-size:12px;color:var(--sky)}
+#timer .tv{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+#timer.over .tv{color:#FF9C8F}
+#timer button{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:6px;padding:3px 9px;font-size:12px;margin-right:4px}
+
+
+/* ---------- судебные дела ---------- */
+.real{background:#F4F9F6;border:1px solid #C9E0D2;border-left:5px solid var(--green);border-radius:10px;padding:16px 22px 6px;margin:0 0 14px}
+.real h4{margin:0 0 2px;font-size:17px}
+.real .src{font-size:13px;color:var(--muted);margin:0 0 8px}
+.real .rq{background:#fff;border:1px solid #D6E8DC;border-radius:8px;padding:10px 14px 4px;margin:8px 0 10px}
+.real .rq b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.real .rq ol{margin-bottom:8px}
+h4.bridge{font-size:19px;border-top:1px dashed var(--line);padding-top:16px;margin:22px 0 10px}
+.lead-in{margin:0 0 12px}
+.tnote a{word-break:break-all}
+footer{max-width:1040px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px}
+
+/* =====================================================
+   РЕАЛИСТИЧНЫЕ МАКЕТЫ
+   ===================================================== */
+.ui{font-family:Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:#1F2328;line-height:1.45;-webkit-font-smoothing:antialiased}
+.shadow{box-shadow:0 1px 2px rgba(16,24,40,.06),0 12px 32px rgba(16,24,40,.12)}
+
+/* browser */
+.browser{border-radius:10px;overflow:hidden;background:#fff;border:1px solid #C9CDD3}
+.b-top{background:#DEE1E6;display:flex;align-items:flex-end;gap:10px;padding:8px 10px 0}
+.b-dots{display:flex;gap:7px;padding:0 6px 10px}
+.b-dots i{width:12px;height:12px;border-radius:50%;background:#FF5F57}
+.b-dots i:nth-child(2){background:#FEBC2E}.b-dots i:nth-child(3){background:#28C840}
+.b-tab{background:#fff;border-radius:8px 8px 0 0;padding:8px 14px;font-size:12px;color:#3C4043;display:flex;align-items:center;gap:8px;max-width:260px;white-space:nowrap;overflow:hidden}
+.b-tab .fav{width:14px;height:14px;border-radius:3px;flex:none}
+.b-addr{background:#fff;padding:7px 12px;border-bottom:1px solid #E3E5E8;display:flex;align-items:center;gap:10px;font-size:13px;color:#3C4043}
+.b-addr .nav-ic{color:#9AA0A6;font-size:15px;letter-spacing:6px}
+.b-addr .url{flex:1;background:#F1F3F4;border-radius:16px;padding:5px 14px;display:flex;align-items:center;gap:8px}
+.b-addr .url .h{margin-left:-8px}
+.b-addr .url svg{flex:none}
+.b-addr .url span.h{color:#80868B}
+.b-view{position:relative;overflow:hidden}
+
+/* ЛингвоМост – сайт */
+.lm{--teal:#0E5E6F;--teal2:#0B4A58;--coral:#F08A4B;--ink:#13232B;--g:#5B6B73;background:#fff;font-size:13px;color:var(--ink)}
+.lm-head{display:flex;align-items:center;justify-content:space-between;padding:14px 28px;border-bottom:1px solid #EDF0F2}
+.lm-logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;letter-spacing:-.01em;color:var(--teal)}
+.lm-nav{display:flex;gap:22px;font-size:13px;color:#33454D;align-items:center}
+.lm-lang{display:flex;gap:6px;align-items:center;font-size:12px;color:#33454D}
+.lm-lang .fl{width:16px;height:11px;border-radius:2px;display:inline-block;border:1px solid #E3E7EA}
+.lm-cta{background:var(--teal);color:#fff;border-radius:8px;padding:8px 14px;font-weight:600;font-size:12.5px}
+.lm-crumbs{padding:14px 28px 0;font-size:11.5px;color:#8A979E}
+.lm-main{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;padding:10px 28px 22px}
+.lm-h1{font-size:25px;font-weight:700;letter-spacing:-.02em;margin:4px 0 6px;line-height:1.15}
+.lm-sub{color:var(--g);font-size:13px;margin:0 0 14px}
+.lm-card{border:1px solid #E3E8EB;border-radius:12px;padding:16px 18px;background:#fff}
+.lm-steps{display:flex;gap:6px;margin-bottom:14px}
+.lm-steps span{flex:1;height:4px;border-radius:2px;background:#E3E8EB}
+.lm-steps span.on{background:var(--teal)}
+.lm-lbl{font-size:11.5px;font-weight:600;color:#33454D;margin:0 0 4px;display:block}
+.lm-in{border:1px solid #D5DCE0;border-radius:8px;padding:8px 10px;color:#C4C4C4;font-size:12.5px;margin-bottom:10px;background:#fff;height:34px;display:flex;align-items:center}
+.lm-in.err{border:1.5px solid #E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.12);color:#13232B}
+.lm-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lm-sel{justify-content:space-between;color:#13232B}
+.lm-drop{border:1.5px dashed #B7C6CC;border-radius:10px;padding:12px;text-align:center;background:#F7FAFB;font-size:12px;color:#5B6B73;margin-bottom:6px}
+.lm-drop b{color:var(--teal)}
+.lm-note{font-size:10.5px;color:#9AA7AD;margin:0 0 10px}
+.lm-chk{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:#33454D;margin:6px 0 12px}
+.lm-box{flex:none;width:15px;height:15px;border-radius:4px;background:var(--teal);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.lm-btn{display:block;text-align:center;background:var(--coral);color:#fff;border-radius:9px;padding:10px;font-weight:700;font-size:13.5px}
+.lm-side h4{font-size:14px;margin:0 0 8px;color:var(--ink)}
+.lm-ill{border-radius:12px;background:linear-gradient(160deg,#E7F3F5,#D3E8EC);height:170px;position:relative;overflow:hidden;margin-bottom:12px}
+.lm-price{display:flex;justify-content:space-between;border-bottom:1px solid #EEF1F3;padding:7px 0;font-size:12.5px}
+.lm-price b{font-weight:600}
+.lm-revs{background:#F6F8F9;padding:16px 28px 18px}
+.lm-revs h4{font-size:15px;margin:0 0 10px}
+.lm-revrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lm-rev{background:#fff;border:1px solid #E6EBEE;border-radius:10px;padding:12px;font-size:11.5px;color:#33454D}
+.lm-rev .who{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.lm-rev .who b{display:block;font-size:12px;color:var(--ink)}
+.lm-rev .who small{color:#8A979E;font-size:10.5px}
+.lm-ava{width:32px;height:32px;border-radius:50%;flex:none;background-size:cover}
+.stars{color:#F5A524;font-size:11px;letter-spacing:1px}
+.lm-cookie{position:absolute;left:16px;bottom:14px;width:390px;background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:11.5px;color:#33454D;z-index:3}
+.lm-cookie b{display:block;font-size:13px;color:var(--ink);margin-bottom:4px}
+.lm-cookie .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.lm-cookie .acc{background:var(--teal);color:#fff;font-weight:700;border-radius:8px;padding:8px 22px;font-size:13px}
+.lm-cookie .set{font-size:9.5px;color:#A8B3B8}
+.lm-chat{position:absolute;right:18px;bottom:16px;z-index:3;display:flex;align-items:flex-end;gap:8px}
+.lm-chat .bub{background:#fff;border-radius:12px 12px 2px 12px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:9px 22px 9px 12px;font-size:11.5px;position:relative;max-width:190px}
+.lm-chat .bub .x{position:absolute;right:5px;top:4px;font-size:9px;color:#9AA7AD;width:12px;height:12px;line-height:12px;text-align:center}
+.lm-chat .fab{width:46px;height:46px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(14,94,111,.4)}
+
+/* phone story */
+.phone{width:250px;border-radius:34px;background:#0B0B0C;padding:9px;margin:0 auto}
+.story{position:relative;border-radius:26px;overflow:hidden;height:470px;background:linear-gradient(170deg,#0E5E6F 0%,#0B4A58 55%,#082F38 100%);color:#fff}
+.story .bars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:3px;z-index:4}
+.story .bars i{flex:1;height:2.5px;background:rgba(255,255,255,.4);border-radius:2px}
+.story .bars i:first-child{background:#fff}
+.story .acc{position:absolute;top:20px;left:10px;right:10px;display:flex;align-items:center;gap:7px;z-index:4;font-size:11.5px;font-weight:600}
+.story .acc .av{width:26px;height:26px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.story .acc small{font-weight:400;opacity:.75}
+.story .acc .cl{margin-left:auto;font-size:18px;font-weight:300}
+.story .shade{position:absolute;top:0;left:0;right:0;height:70px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0));z-index:3}
+.story .mark{position:absolute;top:34px;left:14px;right:14px;font-size:9.5px;color:rgba(255,255,255,.85);z-index:2}
+.story .hl{position:absolute;left:18px;right:18px;top:120px;font-size:25px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.story .sub{position:absolute;left:18px;right:18px;top:212px;font-size:12px;opacity:.85}
+.story .langs{position:absolute;left:18px;right:18px;top:262px;display:flex;flex-wrap:wrap;gap:6px}
+.story .langs span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:4px 10px;font-size:11px}
+.story .more{position:absolute;left:14px;right:14px;bottom:16px;background:#fff;color:#0E5E6F;border-radius:22px;text-align:center;padding:10px;font-weight:700;font-size:13px}
+
+/* messenger */
+.tg{border-radius:12px;overflow:hidden;border:1px solid #C9D2DA;max-width:560px}
+.tg-head{background:#fff;display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid #E4E8EC}
+.tg-head .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#6FB1FC,#4364F7);color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:14px}
+.tg-head b{display:block;font-size:14px}
+.tg-head small{color:#8E9AA6;font-size:12px}
+.tg-head .ic{margin-left:auto;color:#8E9AA6;letter-spacing:10px}
+.tg-body{background:#CFE0C3 radial-gradient(rgba(255,255,255,.25) 1px,transparent 1px) 0 0/14px 14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.tg-date{align-self:center;background:rgba(0,0,0,.22);color:#fff;border-radius:10px;padding:2px 10px;font-size:11.5px;margin:4px 0}
+.tg-m{max-width:78%;background:#fff;border-radius:12px 12px 12px 4px;padding:6px 10px 4px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.tg-m.me{align-self:flex-end;background:#EFFDDE;border-radius:12px 12px 4px 12px}
+.tg-m .tm{float:right;font-size:10.5px;color:#8E9AA6;margin:6px 0 0 10px}
+.tg-m.me .tm{color:#5DAD5C}
+.tg-file{display:flex;gap:10px;align-items:center;padding:4px 0}
+.tg-file .fi{width:38px;height:38px;border-radius:50%;background:#4FAE4E;display:flex;align-items:center;justify-content:center;flex:none}
+.tg-m:not(.me) .tg-file .fi{background:#3A9BDC}
+.tg-file b{display:block;font-size:13px;font-weight:600}
+.tg-file small{color:#8E9AA6;font-size:11.5px}
+.tg-input{background:#fff;padding:10px 14px;color:#A3AEB8;font-size:13px;border-top:1px solid #E4E8EC}
+
+/* stock card */
+.stock{border:1px solid #E3E5E8;border-radius:12px;background:#fff;overflow:hidden;max-width:330px}
+.stock .pv{height:150px;background:#F3F4F6;display:flex;align-items:center;justify-content:center;position:relative}
+.stock .pv .wm{position:absolute;inset:0;background:repeating-linear-gradient(-30deg,transparent 0 38px,rgba(0,0,0,.04) 38px 39px)}
+.stock .bd{padding:12px 14px;font-size:12.5px}
+.stock .bd b{display:block;font-size:14px;margin-bottom:2px}
+.stock .bd .pr{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.stock .bd .pr span{font-weight:700;font-size:16px}
+.stock .bd .pr i{font-style:normal;background:#1A73E8;color:#fff;border-radius:6px;padding:6px 12px;font-size:12px;font-weight:600}
+
+/* CAT tool */
+.cat{border:1px solid #C9CED6;border-radius:10px;overflow:hidden;background:#fff;font-size:12.5px}
+.cat-menu{background:#2B3440;color:#C9D1DB;display:flex;gap:16px;padding:7px 14px;font-size:12px;align-items:center}
+.cat-menu b{color:#fff;margin-right:8px}
+.cat-menu .fn{margin-left:auto;color:#8FA0B3}
+.cat-tb{background:#F3F5F8;border-bottom:1px solid #DDE2E8;display:flex;gap:6px;padding:6px 10px;align-items:center}
+.cat-tb span{border:1px solid #D3D9E0;background:#fff;border-radius:5px;padding:3px 9px;font-size:11.5px;color:#3D4B5C}
+.cat-tb .fill{margin-left:auto;border:0;background:none;color:#6B7A8C}
+.cat-wrap{display:grid;grid-template-columns:1fr 210px}
+.cat table{margin:0;font-size:12px}
+.cat th{background:#F8F9FB;font-size:11px;color:#5D6B7C;padding:6px 8px;border-bottom:1px solid #E1E5EA}
+.cat td{padding:7px 8px;border-bottom:1px solid #EDF0F3}
+.cat td.id{color:#98A3B0;width:26px}
+.cat tr.cur td{background:#FFF9E6}
+.st{display:inline-block;font-size:10px;font-weight:700;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.st.mt{background:#E6EEFF;color:#2F5BD3}
+.st.pe{background:#E3F6EA;color:#1C7A43}
+.st.ok{background:#1C7A43;color:#fff}
+.del-t{color:#C0392B;text-decoration:line-through}
+.ins-t{color:#1C7A43;background:#E9F7EE}
+.cat-side{border-left:1px solid #E1E5EA;background:#FAFBFC;padding:10px 12px;font-size:11.5px}
+.cat-side h5{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#6B7A8C}
+.cat-side .gl{border-bottom:1px solid #ECEFF2;padding:5px 0}
+.cat-side .gl b{color:#1F2328}
+.cat-side .hist{margin-top:12px}
+.cat-status{background:#F3F5F8;border-top:1px solid #DDE2E8;padding:5px 12px;font-size:11px;color:#6B7A8C;display:flex;gap:16px}
+
+/* spreadsheet */
+.sheet{border:1px solid #C9CED6;border-radius:10px;overflow:hidden;background:#fff;font-size:12px}
+.sh-title{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #E1E5EA}
+.sh-title .ic{width:22px;height:26px;border-radius:3px;background:#1E8E3E;position:relative}
+.sh-title .ic:after{content:"";position:absolute;left:5px;right:5px;top:8px;bottom:6px;border:1.5px solid #fff;border-radius:1px;background:linear-gradient(#fff,#fff) 50% 0/1.5px 100% no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 1.5px no-repeat}
+.sh-title b{font-size:14px;font-weight:500}
+.sh-title small{color:#6B7A8C;display:block;font-size:11px}
+.sh-fx{display:flex;border-bottom:1px solid #E1E5EA;font-size:12px}
+.sh-fx span{padding:4px 10px;border-right:1px solid #E1E5EA;color:#5D6B7C}
+.sh-fx span:last-child{border:0;color:#1F2328}
+.sh table{margin:0;table-layout:fixed}
+.sheet table{margin:0;border-collapse:collapse;font-size:11.5px}
+.sheet th{background:#F8F9FA;color:#5D6B7C;font-weight:500;text-align:center;padding:3px;border:1px solid #E2E3E3;font-size:10.5px}
+.sheet td{border:1px solid #E2E3E3;padding:4px 7px;vertical-align:top;line-height:1.35}
+.sheet td.rn{background:#F8F9FA;color:#5D6B7C;text-align:center;width:28px;font-size:10.5px}
+.sheet tr.hd td{font-weight:700;background:#E8F0FE}
+.sheet .tabs{display:flex;gap:2px;background:#F8F9FA;border-top:1px solid #E1E5EA;padding:0 8px;font-size:11.5px}
+.sheet .tabs span{padding:5px 12px;color:#5D6B7C}
+.sheet .tabs span.on{background:#fff;color:#1A73E8;font-weight:600;border-bottom:2px solid #1A73E8}
+
+/* dataset card */
+.ds{border:1px solid #E1E4E8;border-radius:10px;background:#fff;font-size:12px;overflow:hidden}
+.ds-top{padding:12px 14px;border-bottom:1px solid #EEF0F2}
+.ds-top .path{color:#57606A;font-size:12.5px}
+.ds-top .path b{color:#1F2328}
+.ds-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.ds-tags span{border:1px solid #E1E4E8;border-radius:12px;padding:1px 8px;font-size:10.5px;color:#57606A;background:#F6F8FA}
+.ds-tags span.lic{background:#FFF8E1;border-color:#F2D27A;color:#7A5A00;font-weight:600}
+.ds-body{padding:10px 14px}
+.ds-body h6{margin:0 0 4px;font-size:12px}
+.ds-body p{font-size:11.5px;color:#444C56;margin:0 0 6px}
+.ds-tbl{width:100%;font:11px ui-monospace,Consolas,monospace;border:1px solid #EEF0F2;border-radius:6px;margin-top:6px}
+.ds-tbl td,.ds-tbl th{padding:4px 6px;font-size:10.5px}
+
+/* icon page */
+.ico{border:1px solid #E1E4E8;border-radius:10px;background:#fff;font-size:12px;overflow:hidden}
+.ico-h{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #EEF0F2;font-weight:700}
+.ico-h small{font-weight:400;color:#8A939C}
+.ico-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:12px 14px}
+.ico-grid i{height:22px;border-radius:3px;display:block;border:1px solid #E5E7EA}
+.ico-dl{padding:0 14px 12px}
+.ico-dl .b{display:block;background:#22A06B;color:#fff;text-align:center;font-weight:700;border-radius:8px;padding:9px;font-size:13px}
+.ico-dl .fine{font-size:8.5px;color:#A3ABB3;margin-top:5px;line-height:1.35}
+
+/* code editor */
+.code{border-radius:10px;overflow:hidden;background:#1E1E1E;font:11.5px/1.55 ui-monospace,Consolas,"Courier New",monospace;color:#D4D4D4;border:1px solid #333}
+.code-tabs{display:flex;background:#252526}
+.code-tabs span{padding:6px 12px;color:#969696;font-family:"Segoe UI",system-ui,sans-serif;font-size:11.5px;border-right:1px solid #1E1E1E}
+.code-tabs span.on{background:#1E1E1E;color:#fff;border-top:1px solid #0E7AD3}
+.code pre{margin:0;padding:10px 0;white-space:pre;overflow-x:auto}
+.code pre.wrap{white-space:pre-wrap;word-break:break-all}
+.code .ln{display:inline-block;width:30px;text-align:right;color:#6E7681;margin-right:12px;user-select:none}
+.c-k{color:#569CD6}.c-s{color:#CE9178}.c-c{color:#6A9955}.c-p{color:#9CDCFE}.c-t{color:#4EC9B0}.c-a{color:#9CDCFE}.c-tag{color:#569CD6}
+
+/* registry */
+.reg{border:1px solid #D0D7DE;border-radius:10px;background:#fff;font-size:12.5px;overflow:hidden}
+.reg-h{background:#F6F8FA;padding:10px 14px;border-bottom:1px solid #D0D7DE}
+.reg-h .srch{display:flex;gap:8px;margin-top:6px}
+.reg-h .srch span{flex:1;border:1px solid #C9D1D9;background:#fff;border-radius:6px;padding:6px 10px}
+.reg-h .srch i{font-style:normal;background:#1F4E9A;color:#fff;border-radius:6px;padding:6px 14px;font-weight:600}
+.reg-h .flt{display:flex;gap:6px;margin-top:8px;font-size:11px;color:#57606A}
+.reg-h .flt span{border:1px solid #D0D7DE;border-radius:12px;padding:1px 9px;background:#fff}
+.reg-r{display:grid;grid-template-columns:120px 1fr 120px;gap:14px;padding:12px 14px;border-bottom:1px solid #EAEEF2;align-items:center}
+.reg-r:last-child{border:0}
+.reg-img{height:58px;border:1px solid #E1E4E8;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;background:#fff;text-align:center;line-height:1.1}
+.reg-r dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:1px 10px;font-size:11.5px}
+.reg-r dt{color:#6E7781}
+.reg-r dd{margin:0}
+.reg-st{font-size:11px;font-weight:600;color:#1A7F37;background:#DAFBE1;border-radius:12px;padding:2px 10px;justify-self:end}
+
+/* mini sites */
+.mini{border:1px solid #D5D9DE;border-radius:8px;overflow:hidden;background:#fff;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif}
+.mini .mb{background:#ECEEF1;height:16px;display:flex;align-items:center;gap:4px;padding:0 7px}
+.mini .mb i{width:6px;height:6px;border-radius:50%;background:#C6CBD1}
+.mini .mh{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font-size:10.5px;font-weight:700}
+.mini .mh small{font-weight:400;font-size:8.5px;opacity:.8;letter-spacing:.02em}
+.mini .mhero{padding:12px 10px 14px;display:grid;grid-template-columns:1.2fr 1fr;gap:8px;align-items:center}
+.mini .mhero b{display:block;font-size:13px;line-height:1.15;margin-bottom:4px}
+.mini .mhero p{font-size:8.5px;margin:0 0 6px;opacity:.75;line-height:1.3}
+.mini .mhero i{display:inline-block;font-style:normal;font-size:8.5px;border-radius:4px;padding:3px 7px;font-weight:700}
+.mini .mill{height:64px;border-radius:6px}
+.mini .mfeat{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:0 10px 10px}
+.mini .mfeat span{height:26px;border-radius:4px}
+.mini-cap{font-size:12.5px;margin-top:6px;color:var(--text)}
+.mini-cap b{color:var(--ink)}
+
+/* email */
+.mail{border:1px solid #D0D5DB;border-radius:10px;overflow:hidden;background:#fff;font-size:12.5px;display:grid;grid-template-columns:150px 1fr}
+.mail-side{background:#F6F7F9;border-right:1px solid #E3E6EA;padding:10px 0}
+.mail-side .cmp{margin:0 10px 10px;background:#1F4E9A;color:#fff;border-radius:16px;padding:6px 10px;text-align:center;font-weight:600;font-size:12px}
+.mail-side div.f{padding:4px 14px;color:#4A5563;font-size:12px}
+.mail-side div.f.on{background:#E1E8F5;color:#1F4E9A;font-weight:600;border-radius:0 14px 14px 0;margin-right:10px}
+.mail-main{padding:14px 18px}
+.mail-main h5{font-size:16px;margin:0 0 10px;font-weight:600}
+.mail-from{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.mail-from .av{width:34px;height:34px;border-radius:50%;background:#0E5E6F;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mail-from b{display:block;font-size:13px}
+.mail-from small{color:#6B7486;font-size:11.5px}
+.mail-from .dt{margin-left:auto;color:#6B7486;font-size:11.5px;align-self:flex-start}
+.mail-main p{font-size:13px;margin:0 0 8px;color:#222}
+
+/* document page */
+.doc{background:#E9EBEE;border-radius:10px;padding:18px;border:1px solid #D5D9DE}
+.page{background:#fff;max-width:720px;margin:0 auto;padding:34px 46px;box-shadow:0 2px 10px rgba(0,0,0,.12);font:14px/1.55 "Times New Roman",Times,Georgia,serif;color:#111}
+.page h6{font:700 14px/1.4 "Times New Roman",Times,serif;text-align:center;margin:0 0 2px;text-transform:uppercase}
+.page .sub{text-align:center;margin:0 0 4px}
+.page .meta{display:flex;justify-content:space-between;margin:10px 0 14px}
+.page .cl{text-indent:0;margin:0 0 6px;text-align:justify}
+.page .cl b{font-weight:700}
+.page .sec{font-weight:700;margin:10px 0 4px;text-align:center}
+.page .stamp{text-align:right;color:#666;font-size:12px;margin-top:14px;font-style:italic}
+
+@media (max-width:820px){
+  section.part{padding:22px 16px}
+  .hero h1{font-size:32px}
+  .project,.grid2,.grid3,.lm-main,.cat-wrap,.mail{grid-template-columns:1fr}
+  .lm-revrow{grid-template-columns:1fr}
+  .lm-cookie{position:static;width:auto;margin:10px}
+}
+@media print{
+  nav.top,#timer,.btn,.no-print,.qbar{display:none!important}
+  body{background:#fff}
+  section.part{border:0;padding:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+.lm-foot{background:#0B4A58;color:#A9C6CD;padding:20px 28px 120px;font-size:11.5px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:18px}
+.lm-foot b{display:block;color:#fff;font-size:12px;margin-bottom:6px}
+.lm-foot span{display:block;margin:3px 0}
+
+</style>
+</head>
+<body class="student">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="lmlogo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0E5E6F"/><path d="M5 22 Q16 5 27 22" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M4.5 22.5h23" stroke="#F08A4B" stroke-width="2.8" stroke-linecap="round"/><path d="M11 22v-5.5M16 22v-8.5M21 22v-5.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="langmap" viewBox="0 0 300 170">
+    <rect width="300" height="170" fill="#DCEEF1"/>
+    <g fill="#B9DCE2"><ellipse cx="78" cy="78" rx="52" ry="34"/><ellipse cx="62" cy="128" rx="22" ry="26"/><ellipse cx="170" cy="70" rx="40" ry="28"/><ellipse cx="226" cy="84" rx="56" ry="36"/><ellipse cx="248" cy="138" rx="22" ry="14"/><ellipse cx="166" cy="124" rx="18" ry="26"/></g>
+    <g fill="#0E5E6F" opacity=".35"><circle cx="70" cy="70" r="2"/><circle cx="90" cy="84" r="2"/><circle cx="160" cy="64" r="2"/><circle cx="180" cy="78" r="2"/><circle cx="220" cy="74" r="2"/><circle cx="246" cy="96" r="2"/><circle cx="170" cy="120" r="2"/><circle cx="60" cy="124" r="2"/></g>
+    <path d="M86 78 C120 30 150 40 168 62 M176 66 C200 52 222 60 236 86 M168 70 C170 90 168 104 168 118" stroke="#F08A4B" stroke-width="2" fill="none" stroke-dasharray="4 4"/>
+    <g font-family="Georgia,serif" font-weight="700" font-size="17" text-anchor="middle">
+      <rect x="56" y="38" width="44" height="28" rx="8" fill="#fff"/><path d="M70 66l-4 8 10-8z" fill="#fff"/><text x="78" y="58" fill="#0E5E6F">Аа</text>
+      <rect x="146" y="26" width="44" height="28" rx="8" fill="#fff"/><path d="M160 54l-4 8 10-8z" fill="#fff"/><text x="168" y="46" fill="#0E5E6F">Ωω</text>
+      <rect x="214" y="42" width="44" height="28" rx="8" fill="#0E5E6F"/><path d="M228 70l-4 8 10-8z" fill="#0E5E6F"/><text x="236" y="62" fill="#fff">あ</text>
+      <rect x="146" y="96" width="44" height="28" rx="8" fill="#F08A4B"/><path d="M160 124l-4 8 10-8z" fill="#F08A4B"/><text x="168" y="116" fill="#fff">ع</text>
+    </g>
+  </symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="#5F6368"/><path d="M5 7V5a3 3 0 016 0v2" stroke="#5F6368" stroke-width="1.6" fill="none"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z" fill="#fff"/><path d="M14 3v5h5" fill="none" stroke="#cfe" stroke-width="1"/></symbol>
+</defs></svg>
+
+<header class="hero"><div class="in">
+  <h1>Право в веб-дизайне</h1>
+  
+</div></header>
+
+<nav class="top"><div class="in">
+  
+  <a href="#start"><b>·</b>Проект</a>
+  <a href="#quiz"><b>1</b>Тест</a>
+  <a href="#cases"><b>2</b>Кейсы</a>
+  <a href="#tasks"><b>3</b>Задания</a>
+  
+</div></nav>
+
+<main>
+
+
+
+<section class="part" id="start">
+  <div class="part-head">
+    <div><h2>Проект: бюро локализации «ЛингвоМост»</h2></div>
+    
+  </div>
+  <div class="project">
+    <div><b>Заказчик</b>ООО «ЛингвоМост», руководитель – Анна Королёва. Бюро локализует сайты, приложения и игры, переводит документы, выполняет постредактирование машинного перевода.</div>
+    <div><b>Свой продукт</b>Онлайн-тренажёр терминологии «ТермоТренер» для студентов-переводчиков – платная подписка и настольное приложение.</div>
+    <div><b>Сайт</b>Русская и английская версии, клиенты в России и в ЕС. Логотип и английскую версию в 2025 году сделал фрилансер Дмитрий Орлов, редизайн в 2026 году – дизайнер Марина Белова.</div>
+    <div><b>Планы</b>Зарегистрировать товарный знак, выйти на рынок ЕС, запустить рекламу в соцсетях.</div>
+  </div>
+  <p style="margin-top:16px;font-size:14px;color:var(--muted)">Бюро «ЛингвоМост», его сотрудники, клиенты и номера вымышлены. Судебные дела в зелёных плашках настоящие: указаны суд, номер и дата. Нормы – по состоянию на ноябрь 2026 года.</p>
+  
+</section>
+
+<!-- ============ ТЕСТ ============ -->
+<section class="part" id="quiz">
+  <div class="part-head">
+    <div><div class="kicker">Часть 1</div><h2>Тест</h2>
+    <p class="lead">Выберите один ответ. Ответ проверяется сразу, изменить его нельзя.</p></div>
+    
+  </div>
+  <div class="quiz"><ol id="quizList"></ol>
+    <div class="qbar no-print"><span class="score" id="quizScore">0 из 12</span><div class="prog"><i id="quizProg"></i></div><button class="btn ghost small" id="quizReset">Начать заново</button></div>
+  </div>
+  
+</section>
+
+<!-- ============ КЕЙСЫ ============ -->
+<section class="part" id="cases">
+  <div class="part-head">
+    <div><div class="kicker">Часть 2</div><h2>Кейсы</h2></div>
+    
+  </div>
+
+  <!-- ======= КЕЙС 1 ======= -->
+  <article class="case" id="case1">
+    <div class="case-top"><div class="case-no">1</div><div><h3>Логотип, английская версия сайта</h3></div></div>
+    <div class="real">
+      <h4>Логотип медицинского центра</h4>
+      <p class="src">Суд по интеллектуальным правам, дело № СИП-536/2025; постановление президиума от 9 февраля 2026 г. № С01-1751/2025</p>
+      <p>Медицинский центр заказал логотип и перечислил разработчику деньги по платёжному поручению. Договора авторского заказа и договора об отчуждении исключительного права стороны не подписали. Центр зарегистрировал логотип как знак обслуживания. Автор логотипа и лицо, к которому позже перешло его право, подали в Роспатент возражение против регистрации: право на логотип никому не отчуждалось. В суде центр представил платёжное поручение как доказательство того, что логотип принадлежит ему.</p>
+    </div>
+    <div class="real">
+      <h4>Кадры для фильма</h4>
+      <p class="src">Апелляционный суд девятого округа США, Effects Associates v. Cohen, 908 F.2d 555, 20 июля 1990 г.</p>
+      <p>Режиссёр Ларри Коэн устно заказал небольшой студии спецэффектов семь кадров для фильма ужасов The Stuff. Письменного договора, как это было принято в отрасли, не составили. Одним кадром – взрывом фабрики – Коэн остался недоволен и заплатил за него только половину оговорённой цены, а всего около 56 000 долларов. Все кадры студии он включил в фильм и выпустил его в прокат. Студия подала иск о нарушении авторского права.</p>
+    </div>
+    <h4 class="bridge">«ЛингвоМост»</h4>
+    <p>В 2025 году Анна договорилась с фрилансером Дмитрием в мессенджере. Письменного договора нет.</p>
+    <div class="grid2">
+      <div class="vis">
+        <div class="tg ui shadow">
+          <div class="tg-head"><div class="av">ДО</div><div><b>Дмитрий Орлов</b><small>был(а) недавно</small></div><div class="ic">⌕ ⋮</div></div>
+          <div class="tg-body">
+            <div class="tg-date">12 марта 2025</div>
+            <div class="tg-m me">Дима, привет! Сделай нам логотип и английскую версию сайта: переведи тексты и подгони макеты под английский. Бюджет 40 000 ₽. Сайт нужен к апрелю<span class="tm">14:02 ✓✓</span></div>
+            <div class="tg-m">Привет! Да, возьмусь 👍<span class="tm">14:20</span></div>
+            <div class="tg-date">24 марта 2025</div>
+            <div class="tg-m"><div class="tg-file"><div class="fi"><svg width="18" height="18"><use href="#doc"/></svg></div><div><b>logo_lingvomost.svg</b><small>24 КБ</small></div></div><span class="tm">18:41</span></div>
+            <div class="tg-m"><div class="tg-file"><div class="fi"><svg width="18" height="18"><use href="#doc"/></svg></div><div><b>site_texts_EN_final.docx</b><small>186 КБ</small></div></div><span class="tm">18:41</span></div>
+            <div class="tg-m">Логотип и тексты готовы, макеты английской версии в Figma по ссылке. Реквизиты для оплаты ниже<span class="tm">18:42</span></div>
+            <div class="tg-m me">Оплатила, спасибо! Всё супер 🙌<span class="tm">19:05 ✓✓</span></div>
+          </div>
+          <div class="tg-input">Сообщение</div>
+        </div>
+      </div>
+      <div class="vis">
+        <div class="stock ui shadow">
+          <div class="pv"><div class="wm"></div><svg width="160" height="56" viewBox="0 0 160 56"><use href="#lmlogo" x="0" y="8" width="40" height="40"/><text x="50" y="35" font-family="Inter,Segoe UI,Arial" font-weight="700" font-size="17" fill="#0E5E6F">ЛингвоМост</text></svg></div>
+          <div class="bd"><b>Логотип для бюро переводов «Мост»</b>Автор: dorlov_design · SVG, AI, PNG<br>Название можно заменить на своё<div class="pr"><span>4 900 ₽</span><i>Купить лицензию</i></div></div>
+        </div>
+        <p class="vis-cap">Карточка на сайте-стоке, март 2026 года</p>
+      </div>
+    </div>
+    <p>Прошёл год. Анна хочет: (а) зарегистрировать логотип как товарный знак; (б) использовать английские тексты сайта в приложении «ТермоТренер» и в презентации для клиентов из ЕС; (в) поручить Марине переработать логотип для нового фирменного стиля. Дмитрий тем временем выставил логотип на сток и разместил английские тексты сайта в своём портфолио переводчика.</p>
+    
+  </article>
+
+  <!-- ======= КЕЙС 2 ======= -->
+  <article class="case" id="case2">
+    <div class="case-top"><div class="case-no">2</div><div><h3>Машинный перевод для онлайн-школы</h3></div></div>
+    <div class="real">
+      <h4>Заметка робота</h4>
+      <p class="src">Народный суд района Наньшань (Шэньчжэнь, Китай), Tencent v. Shanghai Yingxun, решение от 24 декабря 2019 г.</p>
+      <p>Система Dreamwriter компании Tencent ежегодно пишет сотни тысяч финансовых заметок. 20 августа 2018 года на сайте Tencent вышел полуденный обзор биржи – рост индекса Шанхайской биржи на 0,11%, до 2691,93 пункта. В конце стояла пометка, что текст автоматически написан роботом Dreamwriter. В тот же день компания Yingxun без разрешения перепечатала заметку на своём сайте. Tencent подала иск о нарушении авторского права. Ответчик возражал, что текст создала программа.</p>
+    </div>
+    <div class="real">
+      <h4>Перевод инструкции</h4>
+      <p class="src">Арбитражный суд Воронежской области, дело № А14-13149/2024; постановление Суда по интеллектуальным правам от 7 октября 2025 г. № С01-1106/2025</p>
+      <p>Предприниматель заказал перевод на русский язык инструкции к товару из Китая и разместил её в карточке товара. Позже он нашёл тот же перевод у другого продавца и потребовал компенсацию за нарушение исключительного права на перевод. В подтверждение он представил договор с переводчиком.</p>
+    </div>
+    <div class="real">
+      <h4>Онлайн-переводчик</h4>
+      <p class="src">Норвежская телерадиокомпания NRK, сентябрь 2017 г.</p>
+      <p>Сотрудники нефтегазовой компании Statoil переводили в бесплатном онлайн-сервисе Translate.com уведомления об увольнении, планы сокращений, договоры, а иногда и пароли. Сервис хранил тексты в облаке, и их можно было найти обычным поиском Google. После публикации NRK Норвежская фондовая биржа закрыла сотрудникам доступ к Translate.com и Google Translate.</p>
+    </div>
+    <h4 class="bridge">«ЛингвоМост»</h4>
+    <p>Онлайн-школа программирования «КодСтарт» заказала бюро перевод сайта на английский язык для рынка ЕС. Срок жёсткий, и менеджер проекта принял решение:</p>
+    <ul>
+      <li><b>Раздел «Блог»</b> (120 статей, в том числе истории выпускников с именами и фамилиями) загружен в бесплатный публичный онлайн-переводчик, результат опубликован без редактирования.</li>
+      <li><b>Раздел «Курсы»</b> переведён с полным постредактированием: глоссарий, стиль-гайд, переписано около 70% сегментов, история правок хранится в CAT-системе.</li>
+    </ul>
+    <div class="vis">
+      <div class="cat ui shadow">
+        <div class="cat-menu"><b>CAT-система</b><span>Файл</span><span>Правка</span><span>Вид</span><span>Проект</span><span>QA</span><span class="fn">kodstart_site_ru-en.xliff</span></div>
+        <div class="cat-tb"><span>✓ Подтвердить</span><span>⟲ Подставить MT</span><span>Глоссарий</span><span>Проверка QA</span><span class="fill">Фильтр: все сегменты ▾</span></div>
+        <div class="cat-wrap">
+          <table>
+            <tr><th>#</th><th>Раздел</th><th>Исходный текст (ru)</th><th>Перевод (en)</th><th>Статус</th></tr>
+            <tr><td class="id">212</td><td>Блог</td><td>«Как я сменил профессию в 35 лет» – рассказывает Сергей Миронов, выпускник курса</td><td>“How I changed my profession at 35” – tells Sergey Mironov, graduate of the course</td><td><span class="st mt">MT · без правки</span></td></tr>
+            <tr><td class="id">213</td><td>Блог</td><td>Ошибки новичков: почему код «падает»</td><td>Beginner mistakes: why the code “falls”</td><td><span class="st mt">MT · без правки</span></td></tr>
+            <tr><td class="id">874</td><td>Курсы</td><td>Научим писать код, который не стыдно показать на собеседовании</td><td><span class="del-t">We will teach to write code that is not ashamed to show at an interview</span> <span class="ins-t">Write code you’ll be proud to show in a job interview</span></td><td><span class="st ok">Подтверждён</span></td></tr>
+            <tr><td class="id">875</td><td>Курсы</td><td>Наставник проверит каждое домашнее задание</td><td><span class="del-t">Mentor will check each homework</span> <span class="ins-t">A mentor reviews every assignment you submit</span></td><td><span class="st ok">Подтверждён</span></td></tr>
+            <tr class="cur"><td class="id">876</td><td>Курсы</td><td>Первое занятие – бесплатно</td><td><span class="ins-t">Your first lesson is on us</span>▍</td><td><span class="st pe">Редактируется</span></td></tr>
+          </table>
+          <div class="cat-side">
+            <h5>Глоссарий</h5>
+            <div class="gl"><b>наставник</b> – mentor</div>
+            <div class="gl"><b>домашнее задание</b> – assignment</div>
+            <div class="gl"><b>собеседование</b> – job interview</div>
+            <div class="hist"><h5>История сегмента 874</h5>
+              <div class="gl">14.10.2026 10:12 · MT, онлайн-сервис</div>
+              <div class="gl">14.10.2026 11:40 · правка · Е. Смирнова</div>
+              <div class="gl">15.10.2026 09:05 · подтверждён · редактор</div></div>
+          </div>
+        </div>
+        <div class="cat-status"><span>Сегментов: 4 812</span><span>MT без правки: 2 140</span><span>Постредактирование: 2 672</span><span>QA: 0 ошибок</span></div>
+      </div>
+    </div>
+    <p>Через месяц школа обнаружила, что конкурент скопировал на свой англоязычный сайт и статьи блога, и описания курсов.</p>
+    
+  </article>
+
+  <!-- ======= КЕЙС 3 ======= -->
+  <article class="case" id="case3">
+    <div class="case-top"><div class="case-no">3</div><div><h3>Ресурсы онлайн-тренажёра «ТермоТренер»</h3></div></div>
+    <p class="lead-in">Три спора о лицензиях к строкам 2, 5 и 9 таблицы Марины.</p>
+    <div class="real">
+      <h4>Шрифт на сайте</h4>
+      <p class="src">Арбитражный суд города Санкт-Петербурга и Ленинградской области, дело № А56-49280/2025; постановление Суда по интеллектуальным правам от 30 марта 2026 г. № С01-1897/2025</p>
+      <p>Словолитня TypeType обнаружила свой шрифт TT Norms на сайте издательского дома spbvedomosti.ru. Лицензии на веб-использование у издательства не было. Словолитня направила претензию с предложением купить лицензии и выплатить компенсацию, а затем подала иск на 1 500 000 рублей, ссылаясь на долгий срок использования и высокую посещаемость сайта.</p>
+    </div>
+    <div class="real">
+      <h4>Фото на обложке атласа</h4>
+      <p class="src">Окружной суд округа Колумбия (США), Drauglis v. Kappa Map Group, 18 августа 2015 г.</p>
+      <p>Фотограф Арт Драуглис выложил на Flickr снимок шлюза Swain's Lock под лицензией CC BY-SA 2.0. Картографическое издательство поместило его на обложку дорожного атласа, который продаётся примерно за 20 долларов, а на задней обложке напечатало подпись с именем фотографа и названием лицензии. Фотограф подал иск: атлас коммерческий, по условию SA весь атлас должен распространяться по той же лицензии, а подпись на задней обложке недостаточна.</p>
+    </div>
+    <div class="real">
+      <h4>Библиотека под GPL</h4>
+      <p class="src">Окружной суд Северного округа Калифорнии (США), Artifex Software v. Hancom, определение от 25 апреля 2017 г.</p>
+      <p>Компания Artifex распространяет библиотеку Ghostscript для работы с PDF по двойной модели: бесплатно по GPL или за деньги по коммерческой лицензии. Южнокорейская Hancom встроила Ghostscript в свой платный офисный пакет, но не открыла его код и не купила коммерческую лицензию. На иск она ответила, что ничего не подписывала, поэтому GPL для неё не договор.</p>
+    </div>
+    <h4 class="bridge">«ЛингвоМост»</h4>
+    <p>За неделю до запуска платной версии тренажёра Марина прислала Анне таблицу ресурсов и скриншоты источников. Оцените каждую строку: <span class="tag ok">можно</span>, <span class="tag mid">можно при условии</span> или <span class="tag no">нельзя</span>, и предложите исправление.</p>
+    <div class="vis">
+      <div class="sheet ui shadow">
+        <div class="sh-title"><div class="ic"></div><div><b>Ресурсы_ТермоТренер</b><small>Изменено: М. Белова, 21 ноября 2026</small></div></div>
+        <div class="sh-fx"><span>C4</span><span>fx</span><span>CC BY-NC-SA 4.0</span></div>
+        <table>
+          <tr><th style="width:28px"></th><th style="width:24%">A</th><th style="width:30%">B</th><th>C</th></tr>
+          <tr class="hd"><td class="rn">1</td><td>Ресурс</td><td>Где используется</td><td>Источник и условия</td></tr>
+          <tr><td class="rn">2</td><td>Шрифт интерфейса Graphite Sans</td><td>Весь сайт, @font-face</td><td>Куплена desktop-лицензия на латиницу. Кириллица того же шрифта скачана с сайта-агрегатора «бесплатных шрифтов»</td></tr>
+          <tr><td class="rn">3</td><td>Noto Sans Arabic, Noto Sans JP</td><td>Карточки арабских и японских терминов</td><td>Google Fonts, лицензия OFL. Подключены ссылкой на fonts.googleapis.com</td></tr>
+          <tr><td class="rn">4</td><td>Параллельный корпус субтитров ru-en</td><td>Блок «Примеры употребления» в платной подписке</td><td>Открытый репозиторий, CC BY-NC-SA 4.0 (скриншот 1)</td></tr>
+          <tr><td class="rn">5</td><td>Определения терминов из Викисловаря</td><td>База терминов, отредактированы и сокращены</td><td>CC BY-SA. Автор и источник в тренажёре не указаны</td></tr>
+          <tr><td class="rn">6</td><td>Аудиопримеры произношения</td><td>Кнопка «Прослушать» у каждого термина</td><td>Скачаны с сайта онлайн-словаря</td></tr>
+          <tr><td class="rn">7</td><td>Иконки флагов</td><td>Переключатель языков</td><td>Бесплатный набор, ссылки на автора нет (скриншот 2)</td></tr>
+          <tr><td class="rn">8</td><td>Библиотека i18n</td><td>Перевод интерфейса</td><td>MIT. При сборке комментарии удалены (скриншот 3)</td></tr>
+          <tr><td class="rn">9</td><td>Морфологический анализатор</td><td>Настольное приложение «ТермоТренер офлайн», продаётся, код закрыт</td><td>Лицензия GPL</td></tr>
+          <tr><td class="rn">10</td><td>Скриншоты игры «Звёздные тропы»</td><td>Страница «Наши проекты»</td><td>Игра клиента, которую бюро локализовало. В договоре с клиентом есть условие о конфиденциальности</td></tr>
+          <tr><td class="rn">11</td><td>Фото «Наша команда»</td><td>Страница «О нас»; одно фото Марина хочет вписать в логотип тренажёра</td><td>Фотобанк, стандартная лицензия royalty-free, модельный релиз есть</td></tr>
+        </table>
+        <div class="tabs"><span class="on">Ресурсы</span><span>Лицензии</span><span>Счета</span></div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div>
+        <div class="ds ui shadow">
+          <div class="ds-top"><div class="path">datasets / opensubs-lab / <b>ru-en-subtitles-parallel</b></div>
+            <div class="ds-tags"><span>Translation</span><span>ru</span><span>en</span><span>1.2M pairs</span><span class="lic">License: cc-by-nc-sa-4.0</span></div></div>
+          <div class="ds-body"><h6>Dataset card</h6><p>Parallel sentences aligned from movie subtitles. Intended for research and educational use.</p>
+            <table class="ds-tbl"><tr><th>ru</th><th>en</th></tr><tr><td>Держи карман шире.</td><td>Dream on.</td></tr><tr><td>Это не моя забота.</td><td>Not my problem.</td></tr></table></div>
+        </div>
+        <p class="vis-cap">Скриншот 1. Карточка корпуса в открытом репозитории</p>
+      </div>
+      <div>
+        <div class="ico ui shadow">
+          <div class="ico-h">World Flags Pack <small>250 иконок · SVG</small></div>
+          <div class="ico-grid">
+            <i style="background:linear-gradient(#fff 33%,#1C57A5 33% 66%,#D52B1E 66%)"></i>
+            <i style="background:linear-gradient(#000 33%,#DD0000 33% 66%,#FFCE00 66%)"></i>
+            <i style="background:linear-gradient(90deg,#0055A4 33%,#fff 33% 66%,#EF4135 66%)"></i>
+            <i style="background:linear-gradient(90deg,#009246 33%,#fff 33% 66%,#CE2B37 66%)"></i>
+            <i style="background:radial-gradient(circle,#BC002D 30%,#fff 32%)"></i>
+            <i style="background:linear-gradient(#AE1C28 33%,#fff 33% 66%,#21468B 66%)"></i>
+            <i style="background:linear-gradient(#C60B1E 25%,#FFC400 25% 75%,#C60B1E 75%)"></i>
+            <i style="background:linear-gradient(90deg,#169B62 33%,#fff 33% 66%,#FF883E 66%)"></i>
+            <i style="background:linear-gradient(#fff 50%,#DC143C 50%)"></i>
+            <i style="background:linear-gradient(#0057B7 50%,#FFD700 50%)"></i>
+            <i style="background:linear-gradient(90deg,#002B7F 33%,#FCD116 33% 66%,#CE1126 66%)"></i>
+            <i style="background:linear-gradient(#FFFFFF 33%,#009B3A 33% 66%,#D21034 66%)"></i>
+          </div>
+          <div class="ico-dl"><span class="b">⬇ Скачать бесплатно</span><div class="fine">Бесплатно только для личных и некоммерческих проектов. Для коммерческого использования необходима лицензия Pro. Во всех случаях обязательна ссылка на автора набора.</div></div>
+        </div>
+        <p class="vis-cap">Скриншот 2. Страница набора иконок</p>
+      </div>
+      <div>
+        <div class="code shadow">
+          <div class="code-tabs"><span>src/i18n.js</span><span class="on">dist/vendor.min.js</span></div>
+<pre class="wrap"><span class="ln">1</span><span class="c-k">!function</span>(e,t){<span class="c-s">"object"</span>==<span class="c-k">typeof</span> exports?module.exports=t():e.i18n=t()}(<span class="c-k">this</span>,<span class="c-k">function</span>(){<span class="c-k">var</span> e={},t=<span class="c-s">"ru"</span>;<span class="c-k">function</span> n(n,r){<span class="c-k">var</span> o=e[t]&amp;&amp;e[t][n];<span class="c-k">return</span> o?o.replace(<span class="c-s">/\{(\w+)\}/g</span>,…
+<span class="ln">2</span><span class="c-c">//# sourceMappingURL=vendor.min.js.map</span></pre>
+        </div>
+        <div class="code shadow" style="margin-top:8px">
+          <div class="code-tabs"><span class="on">node_modules/tiny-i18n/dist/i18n.js</span></div>
+<pre class="wrap"><span class="ln">1</span><span class="c-c">/*! tiny-i18n v3.2.0 | (c) 2021 K. Novak | MIT License */</span>
+<span class="ln">2</span><span class="c-k">!function</span>(e,t){…</pre>
+        </div>
+        <p class="vis-cap">Скриншот 3. Сборка проекта и исходник библиотеки</p>
+      </div>
+    </div>
+    
+  </article>
+
+  <!-- ======= КЕЙС 4 ======= -->
+  <article class="case" id="case4">
+    <div class="case-top"><div class="case-no">4</div><div><h3>Название для нового рынка</h3></div></div>
+    <div class="real">
+      <h4>Знак MOSKOVSKAYA</h4>
+      <p class="src">Апелляционный суд федерального округа США, In re Spirits International, 563 F.3d 1347, 29 апреля 2009 г.</p>
+      <p>Компания Spirits International заявила на регистрацию в США знак MOSKOVSKAYA для водки и сама признала, что водка производится не в Москве. Эксперт ведомства перевёл знак с русского языка («московская») и отказал в регистрации: название вводит в заблуждение о месте происхождения. Апелляционный совет по товарным знакам согласился, сославшись на то, что по переписи 2000 года в США живут около 706 000 носителей русского языка, и их название обманет.</p>
+    </div>
+    <div class="real">
+      <h4>Вывеска магазина</h4>
+      <p class="src">Суд общей юрисдикции, Бежецк (Тверская область), дело № 2-342/2026 (по данным «Т–Ж», 5 октября 2026 г.)</p>
+      <p>После 1 марта 2026 года Роспотребнадзор подал иск к предпринимательнице, у магазина одежды и обуви которой висела вывеска «Glamour Street». Ведомство не нашло регистрации товарного знака с таким обозначением, предпринимательница доказательств регистрации не представила. Роспотребнадзор потребовал прекратить использование иностранных слов без русского варианта и сообщить потребителям о решении суда.</p>
+    </div>
+    <h4 class="bridge">«ЛингвоМост»</h4>
+    <p>Анна хочет зарегистрировать товарный знак «ЛингвоМост», а для рынка ЕС использовать латинское написание «LinguaMost» и английский вариант «LanguageBridge». Латинское «LinguaMost» уже стоит в шапке русской версии сайта. Марина сделала условный поиск по открытым реестрам. Номера и правообладатели вымышлены.</p>
+    <div class="vis">
+      <div class="reg ui shadow">
+        <div class="reg-h"><b>Поиск по реестру товарных знаков</b>
+          <div class="srch"><span>лингвомост; linguamost; language bridge; мост</span><i>Найти</i></div>
+          <div class="flt"><span>Словесные и комбинированные</span><span>Действующие</span><span>Все классы МКТУ</span><span>Найдено: 4</span></div></div>
+        <div class="reg-r"><div class="reg-img" style="font-family:Georgia,serif;font-size:14px">ЛИНГВОМОСТ</div><dl><dt>Номер</dt><dd>9 104 117</dd><dt>Классы</dt><dd>16 – печатная продукция, учебные пособия</dd><dt>Правообладатель</dt><dd>ООО «Учебник-Пресс»</dd></dl><span class="reg-st">Действует</span></div>
+        <div class="reg-r"><div class="reg-img" style="font-size:13px;letter-spacing:.04em;color:#1F4E9A">LINGVAMOST</div><dl><dt>Номер</dt><dd>9 228 503</dd><dt>Классы</dt><dd>41 – услуги переводчиков, обучение</dd><dt>Правообладатель</dt><dd>ИП Ершов Г. П.</dd></dl><span class="reg-st">Действует</span></div>
+        <div class="reg-r"><div class="reg-img" style="font-size:11.5px;color:#7A1F1F">LANGUAGE<br>BRIDGE</div><dl><dt>Номер</dt><dd>9 316 042</dd><dt>Классы</dt><dd>41 – услуги переводчиков; 42 – программное обеспечение как услуга</dd><dt>Правообладатель</dt><dd>Language Bridge Ltd.</dd></dl><span class="reg-st">Действует</span></div>
+        <div class="reg-r"><div class="reg-img" style="font-size:16px">МОСТ</div><dl><dt>Номер</dt><dd>9 051 880</dd><dt>Классы</dt><dd>39 – транспорт и перевозки</dd><dt>Правообладатель</dt><dd>АО «Мост-Логистик»</dd></dl><span class="reg-st">Действует</span></div>
+      </div>
+    </div>
+    <p>Через месяц Анна присылает Марине ссылки на два новых сайта.</p>
+    <div class="grid3">
+      <div>
+        <div class="mini shadow"><div class="mb"><i></i><i></i><i></i></div>
+          <div class="mh" style="color:#0E5E6F"><span style="display:flex;align-items:center;gap:5px"><svg width="16" height="16"><use href="#lmlogo"/></svg>ЛингвоМост</span><small>Услуги · Цены · Блог</small></div>
+          <div class="mhero"><div><b style="color:#13232B">Переводим смыслы, а не слова</b><p>Локализация сайтов, приложений и игр на 40 языков</p><i style="background:#F08A4B;color:#fff">Рассчитать стоимость</i></div><svg class="mill" viewBox="0 0 300 170" style="width:100%"><use href="#langmap"/></svg></div>
+          <div class="mfeat"><span style="background:#E7F3F5"></span><span style="background:#E7F3F5"></span><span style="background:#E7F3F5"></span></div></div>
+        <p class="mini-cap"><b>Оригинал.</b> Сайт «ЛингвоМоста»</p>
+      </div>
+      <div>
+        <div class="mini shadow"><div class="mb"><i></i><i></i><i></i></div>
+          <div class="mh" style="color:#0E5E6F"><span style="display:flex;align-items:center;gap:5px"><svg width="16" height="16" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0E5E6F"/><path d="M5 22 Q16 7 27 22" stroke="#fff" stroke-width="3" fill="none"/><path d="M4.5 22.5h23" stroke="#F08A4B" stroke-width="3"/></svg>ЛингваМост</span><small>Услуги · Цены · Блог</small></div>
+          <div class="mhero"><div><b style="color:#13232B">Переводим смысл, а не просто слова</b><p>Локализация сайтов, приложений и игр на 35 языков</p><i style="background:#F08A4B;color:#fff">Узнать стоимость</i></div><svg class="mill" viewBox="0 0 300 170" style="width:100%"><use href="#langmap"/></svg></div>
+          <div class="mfeat"><span style="background:#E7F3F5"></span><span style="background:#E7F3F5"></span><span style="background:#E7F3F5"></span></div></div>
+        <p class="mini-cap"><b>Сайт 1.</b> Бюро «ЛингваМост»</p>
+      </div>
+      <div>
+        <div class="mini shadow"><div class="mb"><i></i><i></i><i></i></div>
+          <div class="mh" style="color:#4B2A84"><span style="display:flex;align-items:center;gap:5px"><span style="width:16px;height:16px;border-radius:50%;background:#4B2A84;display:inline-block"></span>Слово и Код</span><small>Услуги · Кейсы · Контакты</small></div>
+          <div class="mhero"><div><b style="color:#1E1433">Локализация без потерь</b><p>Игры и приложения: перевод, тестирование, озвучка</p><i style="background:#FFD166;color:#1E1433">Обсудить проект</i></div><div class="mill" style="background:linear-gradient(135deg,#EDE7F8,#D9CCF2)"></div></div>
+          <div class="mfeat"><span style="background:#F3EFFA"></span><span style="background:#F3EFFA"></span><span style="background:#F3EFFA"></span></div></div>
+        <p class="mini-cap"><b>Сайт 2.</b> Студия «Слово и Код»</p>
+      </div>
+    </div>
+    <p style="margin-top:14px">Кроме того, Анна просит сделать интерфейс «ТермоТренера» «как у самого известного приложения для изучения языков: зелёный талисман, такой же шрифт и такая же дорожка уроков – пользователям это привычно».</p>
+    
+  </article>
+
+  <!-- ======= КЕЙС 5 ======= -->
+  <article class="case" id="case5">
+    <div class="case-top"><div class="case-no">5</div><div><h3>Страница заказа перевода</h3></div></div>
+    <div class="real">
+      <h4>Онлайн-лотерея</h4>
+      <p class="src">Суд Европейского союза (Большая палата), дело C-673/17 Planet49, решение от 1 октября 2019 г.</p>
+      <p>В 2013 году немецкая компания Planet49 проводила онлайн-лотерею. Чтобы участвовать, нужно было ввести имя и адрес. Под полями стояли две отметки. Первую – согласие на рекламные предложения партнёров – участник ставил сам, без неё участвовать было нельзя. Вторая – согласие на cookies, которые отслеживали поведение пользователя для рекламы, – уже была отмечена, и снимать её было не обязательно. Федерация потребительских организаций Германии подала иск.</p>
+    </div>
+    <h4 class="bridge">«ЛингвоМост»</h4>
+    <p>Марина сдала макет страницы заказа перевода документов и рекламный креатив для историй. Найдите нарушения, для каждого укажите норму и способ исправления. Оформите ответ таблицей: № – что не так – норма – исправление.</p>
+    <div class="vis">
+      <div class="browser ui shadow">
+        <div class="b-top"><div class="b-dots"><i></i><i></i><i></i></div><div class="b-tab"><svg class="fav" viewBox="0 0 32 32"><use href="#lmlogo"/></svg>Перевод документов – ЛингвоМост</div></div>
+        <div class="b-addr"><span class="nav-ic">‹ › ⟳</span><div class="url"><svg width="12" height="12"><use href="#lock"/></svg><span>lingvomost.ru<span class="h" style="margin:0">/services/documents</span></span></div></div>
+        <div class="b-view lm">
+          <div class="lm-head">
+            <div class="lm-logo"><svg width="30" height="30"><use href="#lmlogo"/></svg>ЛингвоМост</div>
+            <div class="lm-nav"><span>Services</span><span>Pricing</span><span>Blog</span><span>About</span>
+              <span class="lm-lang"><svg width="15" height="15" style="color:#33454D"><use href="#globe"/></svg>RU ▾</span>
+              <span class="lm-cta">Get a quote</span></div>
+          </div>
+          <div class="lm-crumbs">Главная / Услуги / Перевод документов</div>
+          <div class="lm-main">
+            <div>
+              <h1 class="lm-h1">Перевод документов с нотариальным заверением</h1>
+              <p class="lm-sub">Паспорта, дипломы, справки и медицинские документы. 40 языков, срок от одного рабочего дня.</p>
+              <div class="lm-card">
+                <div class="lm-steps"><span class="on"></span><span></span><span></span></div>
+                <div class="lm-row">
+                  <div><span class="lm-lbl">Имя и фамилия</span><div class="lm-in">Анна Иванова</div></div>
+                  <div><span class="lm-lbl">Телефон</span><div class="lm-in">+7 (___) ___-__-__</div></div>
+                </div>
+                <div class="lm-row">
+                  <div><span class="lm-lbl">E-mail</span><div class="lm-in err">anna.ivanova@mail</div></div>
+                  <div><span class="lm-lbl">Языковая пара</span><div class="lm-in lm-sel">Русский – Немецкий <span>▾</span></div></div>
+                </div>
+                
+                <span class="lm-lbl">Документы для перевода</span>
+                <div class="lm-drop">⇪ Перетащите файлы сюда или <b>выберите на компьютере</b><br><span style="font-size:11px">Паспорт, свидетельства, дипломы, медицинские заключения · PDF, JPG, DOCX до 20 МБ</span></div>
+                <p class="lm-note">Файлы автоматически переводятся облачным сервисом машинного перевода (серверы в США), затем проверяются редактором.</p>
+                <div class="lm-chk"><span class="lm-box"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1.5 5.2l2.2 2.2 4.8-5" stroke="#fff" stroke-width="1.8" fill="none"/></svg></span><span>Я принимаю условия публичной оферты и даю согласие на обработку персональных данных</span></div>
+                <span class="lm-btn">Send request</span>
+              </div>
+            </div>
+            <div class="lm-side">
+              <div class="lm-ill"><svg viewBox="0 0 300 170" style="width:100%;height:100%"><use href="#langmap"/></svg></div>
+              <h4>Стоимость</h4>
+              <div class="lm-price"><span>Паспорт</span><b>от 1 200 ₽</b></div>
+              <div class="lm-price"><span>Диплом с приложением</span><b>от 2 900 ₽</b></div>
+              <div class="lm-price"><span>Медицинская выписка, страница</span><b>от 1 900 ₽</b></div>
+              <div class="lm-price"><span>Нотариальное заверение</span><b>1 100 ₽</b></div>
+            </div>
+          </div>
+          <div class="lm-revs">
+            <h4>Отзывы клиентов</h4>
+            <div class="lm-revrow">
+              <div class="lm-rev"><div class="who"><span class="lm-ava" style="background:linear-gradient(135deg,#F4C7A1,#B9785A)"></span><div><b>Ольга Кравец</b><small>Москва · 12 октября</small></div></div><span class="stars">★★★★★</span><br>Перевели выписку из кардиоцентра для клиники в Мюнхене за два дня. Спасибо!</div>
+              <div class="lm-rev"><div class="who"><span class="lm-ava" style="background:linear-gradient(135deg,#C9D6E8,#6A82A8)"></span><div><b>Илья Петров</b><small>Казань · 3 ноября</small></div></div><span class="stars">★★★★★</span><br>Диплом и приложение для поступления в Вену, всё приняли с первого раза.</div>
+              <div class="lm-rev"><div class="who"><span class="lm-ava" style="background:linear-gradient(135deg,#E8D3C9,#9B6B5C)"></span><div><b>Мария Соколова</b><small>Тверь · 18 ноября</small></div></div><span class="stars">★★★★☆</span><br>Свидетельство о браке на немецкий, нотариус в тот же день.</div>
+            </div>
+          </div>
+          <div class="lm-foot"><div><b>ЛингвоМост</b><span>Бюро переводов и локализации</span><span>Москва, ул. Пречистенка, 00</span><span>© 2026 ООО «ЛингвоМост»</span></div><div><b>Услуги</b><span>Локализация сайтов</span><span>Перевод документов</span><span>Постредактирование MT</span></div><div><b>Компания</b><span>О нас</span><span>Вакансии</span><span>Политика конфиденциальности</span></div><div><b>Контакты</b><span>+7 495 000-00-00</span><span>hello@lingvomost.ru</span><span>Пн-Пт 9:00-19:00</span></div></div>
+          <div class="lm-cookie"><b>Мы используем cookies 🍪</b>Чтобы сайт работал лучше, мы и наши партнёры используем cookies и аналитику.<div class="row"><span class="set">Настроить</span><span class="acc">Принять все</span></div></div>
+          <div class="lm-chat"><div class="bub">Нужна помощь с заказом? Напишите нам!<span class="x">✕</span></div><div class="fab"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="#fff"/></svg></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="code shadow">
+          <div class="code-tabs"><span class="on">services/documents.html</span></div>
+<pre><span class="ln">1</span><span class="c-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="ln">2</span><span class="c-tag">&lt;html</span> <span class="c-a">lang</span>=<span class="c-s">"en"</span><span class="c-tag">&gt;</span>
+<span class="ln">3</span><span class="c-tag">&lt;head&gt;</span>
+<span class="ln">4</span>  <span class="c-tag">&lt;title&gt;</span>Перевод документов – ЛингвоМост<span class="c-tag">&lt;/title&gt;</span>
+<span class="ln">…</span>
+<span class="ln">41</span>  <span class="c-tag">&lt;img</span> <span class="c-a">src</span>=<span class="c-s">"/img/banner_final_v3.png"</span>
+<span class="ln">42</span>       <span class="c-a">alt</span>=<span class="c-s">"banner_final_v3.png"</span><span class="c-tag">&gt;</span>
+<span class="ln">…</span>
+<span class="ln">88</span>  <span class="c-tag">&lt;p</span> <span class="c-a">class</span>=<span class="c-s">"slogan"</span><span class="c-tag">&gt;</span>Bridging languages, connecting people<span class="c-tag">&lt;/p&gt;</span></pre>
+        </div>
+        <p class="vis-cap">Фрагменты кода той же страницы</p>
+      </div>
+      <div>
+        <div class="phone"><div class="story ui">
+          <div class="shade"></div>
+          <div class="bars"><i></i><i></i><i></i></div>
+          <div class="acc"><span class="av"><svg width="18" height="18"><use href="#lmlogo"/></svg></span>lingvomost <small>· 2 ч</small><span class="cl">✕</span></div>
+          <div class="mark">Реклама · ООО «ЛингвоМост» · erid: 2VtzqvWXXXX</div>
+          <div class="hl">Перевод документов за 1 день</div>
+          <div class="sub">Нотариальное заверение в нашем офисе</div>
+          <div class="langs"><span>Немецкий</span><span>Английский</span><span>Китайский</span><span>Испанский</span><span>+36</span></div>
+          <div class="more">Подробнее</div>
+        </div></div>
+        <p class="vis-cap" style="text-align:center">Креатив для историй 1080 × 1920 в интерфейсе соцсети. Токен условный.</p>
+      </div>
+    </div>
+    
+  </article>
+
+  <!-- ======= КЕЙС 6 ======= -->
+  <article class="case" id="case6">
+    <div class="case-top"><div class="case-no">6</div><div><h3>Неоплаченный сайт</h3></div></div>
+    <div class="real">
+      <h4>Сайт «Чистой воды»</h4>
+      <p class="src">Арбитражный суд Самарской области, дело № А55-20118/2017; постановления Суда по интеллектуальным правам от 10 июля 2018 г. № С01-474/2018 и от 6 июня 2019 г.</p>
+      <p>Студия «Ориджинал Воркс» в 2016 году взялась сделать сайт для ЗАО «Чистая вода» в пять этапов. По договору заказчик приобретал права на сайт и его части после передачи сайта по акту и при отсутствии задолженности перед исполнителем. Четыре этапа заказчик принял и оплатил, пятый не принял и не оплатил. Студия передала ему программные ключи – по её словам, для окончательного тестирования. Заказчик начал пользоваться сайтом и поручил другой студии его доработать. Исполнитель потребовал 600 000 рублей компенсации за нарушение исключительного права.</p>
+    </div>
+    <div class="real">
+      <h4>Архитектурный проект</h4>
+      <p class="src">Арбитражный суд города Москвы, дело № А40-196239/2016; постановление Суда по интеллектуальным правам от 1 февраля 2018 г. № С01-1152/2017</p>
+      <p>Проектировщик подал иск о защите исключительного права на архитектурный проект: заказчик использовал проект, не расплатившись полностью. В договоре стороны связали переход исключительного права с подписанием актов, а не с оплатой. Акты были подписаны.</p>
+    </div>
+    <h4 class="bridge">«ЛингвоМост»</h4>
+    <p>Марина сдала макеты нового сайта и серию иллюстраций, включая «Карту языков», которую нарисовала вручную. Разработчик бюро сверстал сайт, он работает с 1 ноября. Последний платёж – 60 000 ₽ – не поступил. До запуска Марина опубликовала макеты в портфолио на Behance. Через неделю она увидела «Карту языков» на сайте бюро «ЛингваМост» (кейс 4).</p>
+    <div class="vis">
+      <div class="mail ui shadow">
+        <div class="mail-side"><div class="cmp">Написать</div><div class="f on">Входящие 3</div><div class="f">Отправленные</div><div class="f">Черновики</div><div class="f">Архив</div></div>
+        <div class="mail-main">
+          <h5>Re: Оплата третьего этапа по договору № 14/26</h5>
+          <div class="mail-from"><div class="av">АК</div><div><b>Анна Королёва</b><small>a.koroleva@lingvomost.ru · кому: мне</small></div><div class="dt">10 ноября 2026, 21:14</div></div>
+          <p>Марина, добрый вечер!</p>
+          <p>Сайт уже работает, все файлы у нас, так что права и так наши. Третий этап оплатим после Нового года, сейчас кассовый разрыв.</p>
+          <p>И ещё: зачем вы выложили макеты на Behance до запуска? Мы об этом не договаривались.</p>
+          <p>Анна</p>
+        </div>
+      </div>
+    </div>
+    <p>Разберите ситуацию для двух вариантов раздела 4 договора. Условия о портфолио нет в обоих вариантах.</p>
+    <div class="grid2">
+      <div class="doc"><div class="page" style="padding:24px 28px;font-size:13px">
+        <div class="sec">Вариант А</div>
+        <div class="sec">4. Права на результат работ</div>
+        <p class="cl">4.1. Исполнитель отчуждает Заказчику исключительное право на Макет и Иллюстрации в полном объёме.</p>
+        <p class="cl">4.2. Исключительное право переходит к Заказчику в момент полной оплаты работ по Договору.</p>
+      </div></div>
+      <div class="doc"><div class="page" style="padding:24px 28px;font-size:13px">
+        <div class="sec">Вариант Б</div>
+        <div class="sec">4. Права на результат работ</div>
+        <p class="cl">4.1. Исполнитель отчуждает Заказчику исключительное право на Макет и Иллюстрации в полном объёме.</p>
+        <p class="cl" style="color:#999">&nbsp;</p>
+      </div></div>
+    </div>
+    
+  </article>
+</section>
+
+<!-- ============ ЗАДАНИЯ ============ -->
+<section class="part" id="tasks">
+  <div class="part-head">
+    <div><div class="kicker">Часть 3</div><h2>Практические задания</h2></div>
+    
+  </div>
+
+  <!-- 3.1 -->
+  <article class="case" id="task1">
+    <div class="case-top"><div class="case-no">3.1</div><div><h3>Договор на локализацию сайта</h3></div></div>
+    
+    <p style="margin-top:12px">Анна прислала Марине и переводчику проект договора на локализацию сайта «ТермоТренера» на английский язык и адаптацию дизайна. Найдите проблему в каждом пункте и предложите свою формулировку. Каких условий в договоре нет совсем?</p>
+    <div class="doc vis"><div class="page">
+      <h6>Договор № 21/26</h6>
+      <p class="sub">на оказание услуг по локализации и дизайну</p>
+      <div class="meta"><span>г. Москва</span><span>«___» __________ 2026 г.</span></div>
+      <p class="cl">ООО «ЛингвоМост», именуемое в дальнейшем «Заказчик», в лице генерального директора Королёвой А. С., с одной стороны, и ___________, именуемый в дальнейшем «Исполнитель», с другой стороны, заключили настоящий Договор о нижеследующем.</p>
+      <div class="sec">1. Предмет договора</div>
+      <p class="cl"><b>1.1.</b> Исполнитель локализует сайт Заказчика на английский язык и адаптирует дизайн.</p>
+      <div class="sec">2. Обязанности сторон</div>
+      <p class="cl"><b>2.1.</b> Заказчик предоставляет тексты и изображения для перевода.</p>
+      <p class="cl"><b>2.2.</b> Исполнитель вправе использовать машинный перевод и любые онлайн-сервисы на своё усмотрение.</p>
+      <div class="sec">3. Порядок сдачи-приёмки</div>
+      <p class="cl"><b>3.1.</b> Исполнитель вносит правки до полного удовлетворения Заказчика.</p>
+      <div class="sec">4. Права на результат</div>
+      <p class="cl"><b>4.1.</b> Исполнитель передаёт Заказчику все права на перевод и дизайн.</p>
+      <p class="cl"><b>4.2.</b> Исполнитель отказывается от авторства и не вправе упоминать проект.</p>
+      <p class="cl"><b>4.3.</b> Память переводов и глоссарий остаются у Исполнителя и могут использоваться в других проектах.</p>
+      <p class="stamp">стр. 1 из 3</p>
+    </div></div>
+    
+  </article>
+
+  <!-- 3.2 -->
+  <article class="case" id="task2">
+    <div class="case-top"><div class="case-no">3.2</div><div><h3>Задачи локализатора</h3></div></div>
+    
+
+    <h4>а) Подпись под изображением по CC BY</h4>
+    <p>Для блога бюро взята схема «Языковые семьи Евразии», автор Ольга Ли, источник – Wikimedia Commons, лицензия CC BY 4.0. Составьте подпись и объясните, что не так с вариантами «© Wikimedia», «Источник: Яндекс Картинки», «Картинка из интернета».</p>
+
+    <h4>б) Файл строк русской версии</h4>
+    <p>В файле локализации русской версии остались английские значения. Перепишите их. Какие значения можно оставить как есть?</p>
+    <div class="code shadow vis" style="max-width:620px">
+      <div class="code-tabs"><span>en.json</span><span class="on">ru.json</span></div>
+<pre><span class="ln">1</span>{
+<span class="ln">2</span>  <span class="c-p">"nav.services"</span>: <span class="c-s">"Services"</span>,
+<span class="ln">3</span>  <span class="c-p">"nav.pricing"</span>: <span class="c-s">"Pricing"</span>,
+<span class="ln">4</span>  <span class="c-p">"cta.quote"</span>: <span class="c-s">"Get a quote"</span>,
+<span class="ln">5</span>  <span class="c-p">"form.upload"</span>: <span class="c-s">"Upload files"</span>,
+<span class="ln">6</span>  <span class="c-p">"trainer.trial"</span>: <span class="c-s">"Free trial"</span>,
+<span class="ln">7</span>  <span class="c-p">"trainer.badge"</span>: <span class="c-s">"New"</span>,
+<span class="ln">8</span>  <span class="c-p">"payment.online"</span>: <span class="c-s">"Онлайн-оплата"</span>,
+<span class="ln">9</span>  <span class="c-p">"brand.name"</span>: <span class="c-s">"LinguaMost"</span>
+<span class="ln">10</span>}</pre>
+    </div>
+
+    <h4>в) Альтернативный текст</h4>
+    <p>Напишите значение <code>alt</code> для каждого изображения.</p>
+    <div class="grid3" style="grid-template-columns:repeat(4,1fr)">
+      <div><svg viewBox="0 0 300 170" style="width:100%;border-radius:8px;display:block"><use href="#langmap"/></svg><p class="vis-cap">1. Иллюстрация на главной: бюро работает с языками разных письменностей</p></div>
+      <div><svg viewBox="0 0 300 170" style="width:100%;border-radius:8px;display:block;background:#fff;border:1px solid #E3E7EA"><path d="M0 95 C50 60 100 130 150 95 S250 60 300 95" stroke="#0E5E6F" stroke-width="3" fill="none" opacity=".5"/><path d="M0 110 C50 75 100 145 150 110 S250 75 300 110" stroke="#F08A4B" stroke-width="3" fill="none" opacity=".5"/></svg><p class="vis-cap">2. Декоративная волна-разделитель между блоками</p></div>
+      <div><svg viewBox="0 0 300 170" style="width:100%;border-radius:8px;display:block;background:#F6F8F9;border:1px solid #E3E7EA"><rect x="118" y="53" width="64" height="64" rx="32" fill="#0E5E6F"/><g transform="translate(130 65) scale(1.7)" color="#fff"><use href="#globe" width="24" height="24"/></g></svg><p class="vis-cap">3. Кнопка без подписи, открывает выбор языка сайта</p></div>
+      <div><svg viewBox="0 0 300 170" style="width:100%;border-radius:8px;display:block">
+<rect width="300" height="170" fill="#33464E"/>
+<rect x="14" y="12" width="272" height="64" rx="4" fill="#9FB8C2"/><rect x="14" y="12" width="272" height="64" rx="4" fill="url(#hall)"/>
+<defs><linearGradient id="hall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9E6EA"/><stop offset="1" stop-color="#8EA6B0"/></linearGradient></defs>
+<g fill="#6F8791"><rect x="40" y="52" width="220" height="5" rx="2"/><rect x="30" y="62" width="240" height="6" rx="2"/></g>
+<rect x="120" y="22" width="60" height="22" rx="2" fill="#5D7782"/>
+<path d="M98 170 C100 132 120 120 150 120 C180 120 200 132 202 170 Z" fill="#0E5E6F"/>
+<rect x="141" y="104" width="18" height="18" rx="6" fill="#D9A989"/>
+<ellipse cx="150" cy="92" rx="20" ry="23" fill="#E8BB9A"/>
+<path d="M129 90 C128 66 172 64 171 90 C166 78 136 76 129 90 Z" fill="#3B2A22"/>
+<path d="M127 92 C125 60 175 60 173 92" stroke="#1D1D1F" stroke-width="4" fill="none"/>
+<rect x="121" y="84" width="11" height="17" rx="5" fill="#1D1D1F"/><rect x="168" y="84" width="11" height="17" rx="5" fill="#1D1D1F"/>
+<path d="M131 98 C134 110 142 112 148 111" stroke="#1D1D1F" stroke-width="2.5" fill="none"/><circle cx="149" cy="111" r="3" fill="#1D1D1F"/>
+<rect x="0" y="146" width="300" height="24" fill="#22323A"/>
+<rect x="210" y="138" width="58" height="12" rx="3" fill="#121B20"/><circle cx="222" cy="144" r="2.5" fill="#F08A4B"/><circle cx="232" cy="144" r="2.5" fill="#5AC18E"/><circle cx="242" cy="144" r="2.5" fill="#5AC18E"/>
+</svg><p class="vis-cap">4. Фото: переводчица Елена Смирнова в кабине синхронного перевода</p></div>
+    </div>
+
+    <h4>г) Разметка языка</h4>
+    <p>Добавьте атрибуты <code>lang</code> в фрагмент русской страницы.</p>
+    <div class="code shadow vis" style="max-width:720px">
+      <div class="code-tabs"><span class="on">about.html</span></div>
+<pre><span class="ln">1</span><span class="c-tag">&lt;html&gt;</span>
+<span class="ln">2</span>  <span class="c-tag">&lt;h1&gt;</span>О бюро<span class="c-tag">&lt;/h1&gt;</span>
+<span class="ln">3</span>  <span class="c-tag">&lt;p&gt;</span>Наш девиз – <span class="c-tag">&lt;span&gt;</span>Bridging languages, connecting people<span class="c-tag">&lt;/span&gt;</span>.<span class="c-tag">&lt;/p&gt;</span>
+<span class="ln">4</span>  <span class="c-tag">&lt;blockquote&gt;</span>Die Übersetzung war schnell und präzise.<span class="c-tag">&lt;/blockquote&gt;</span>
+<span class="ln">5</span><span class="c-tag">&lt;/html&gt;</span></pre>
+    </div>
+    
+  </article>
+
+</section>
+
+
+
+</main>
+
+
+
+
+<script>
+const TEACHER = document.body.classList.contains('teacher');
+
+/* ---------- ТЕСТ: автоматическая проверка ---------- */
+const QUIZ = [
+ {q:"Локализатор вчера закончил перевод интерфейса и никуда его не отправлял. Когда у него возникло авторское право на перевод?",
+  o:["После регистрации перевода в Роспатенте","В момент создания, без всяких формальностей","После публикации перевода на сайте клиента","Когда на переводе появится знак © и имя автора"],a:1,
+  n:"п. 4 ст. 1259, ст. 1271 ГК РФ; слайд 5",
+  e:"Авторское право возникает в момент создания произведения, регистрация и знак © не нужны."},
+ {q:"Что из перечисленного охраняется авторским правом?",
+  o:["Идея оформить сайт бюро как словарную статью","Сине-зелёная цветовая гамма сайта бюро","Переключатель языков в правом верхнем углу шапки","Иллюстрация «Карта языков» на главной сайта"],a:3,
+  n:"п. 5 ст. 1259 ГК РФ; слайды 6-7",
+  e:"Идеи, стиль, цвет и типовые элементы интерфейса не охраняются. Охраняется конкретное воплощение – иллюстрация."},
+ {q:"Переводчик с разрешения автора перевёл его статью на английский язык. Как закон квалифицирует этот перевод?",
+  o:["Производное произведение, у переводчика свои права","Копия оригинала, все права только у автора статьи","Служебное произведение, права у издателя статьи","Общественное достояние, ведь оригинал уже существовал"],a:0,
+  n:"п. 1 ст. 1260 ГК РФ; слайд 2",
+  e:"Перевод – производное произведение. Переводчику принадлежат права на перевод при условии соблюдения прав автора оригинала."},
+ {q:"В договоре сказано: «Заказчик вправе использовать переведённые тексты на своём сайте». Что получил заказчик?",
+  o:["Исключительное право на тексты в полном объёме","Все права на тексты, раз он оплатил работу","Лицензию на использование текстов только на сайте","Право указать себя автором всех переведённых текстов"],a:2,
+  n:"п. 3 ст. 1233, п. 1 ст. 1235 ГК РФ; слайд 10",
+  e:"Без прямого указания на отчуждение договор считается лицензионным, а способы, не названные в нём, не предоставлены."},
+ {q:"Какое право автора нельзя передать другому лицу по договору?",
+  o:["Право использовать текст в мобильном приложении","Право разрешать другим использовать этот текст","Исключительное право на текст в полном объёме","Право авторства и право на имя автора текста"],a:3,
+  n:"ст. 1265 ГК РФ; слайд 8",
+  e:"Право авторства и право на имя неотчуждаемы, отказ от них ничтожен."},
+ {q:"Корпус примеров под лицензией CC BY-NC нужен для платного онлайн-тренажёра. Можно ли его использовать?",
+  o:["Нет, платный тренажёр – коммерческое использование","Да, если указать автора корпуса под каждым примером","Да, если примеры из корпуса не изменять и не сокращать","Да, если тренажёр размещён на российском сервере"],a:0,
+  n:"Лицензии Creative Commons, ст. 1286.1 ГК РФ; слайды 16-17",
+  e:"NC разрешает только некоммерческое использование. Платная подписка – коммерческое использование, подпись автора этого не меняет."},
+ {q:"Бюро купило desktop-лицензию шрифта с кириллицей. Что она разрешает?",
+  o:["Подключить шрифт на сайт бюро через @font-face","Встроить шрифт в мобильное приложение бюро","Использовать шрифт в макетах и картинках с текстом","Подключить шрифт и на сайт, и в мобильное приложение"],a:2,
+  n:"Лицензии на шрифты; слайд 18",
+  e:"Для сайта нужна webfont-лицензия, для приложения – app-лицензия. Desktop-лицензия покрывает макеты, печать и картинки."},
+ {q:"Библиотека интернационализации распространяется по лицензии MIT. Что обязательно сделать?",
+  o:["Открыть исходный код всего своего сайта на тех же условиях","Сохранить уведомление об авторских правах и лицензию","Купить у автора библиотеки коммерческую лицензию","Указать автора библиотеки в подвале каждой страницы"],a:1,
+  n:"Лицензии на код; слайды 19-20",
+  e:"MIT разрешает коммерческое использование при условии сохранения уведомления. Открывать свой код требует GPL."},
+ {q:"С какого момента название «ЛингвоМост» охраняется как товарный знак?",
+  o:["После регистрации обозначения в Роспатенте","С момента, когда дизайнер нарисовал логотип","После регистрации юридического лица в ФНС","После первой публикации названия на сайте"],a:0,
+  n:"ст. 1477, 1491 ГК РФ; слайды 25, 28",
+  e:"Товарный знак охраняется только после регистрации. Регистрация в ФНС создаёт фирменное наименование, а не товарный знак."},
+ {q:"Какое оформление согласия на обработку ПД в форме заказа перевода соответствует закону с 1 сентября 2025 года?",
+  o:["Одна заранее отмеченная галочка «Согласен с офертой и обработкой ПД»","Фраза под кнопкой «Нажимая кнопку, вы соглашаетесь с обработкой ПД»","Согласие внутри текста политики конфиденциальности на отдельной странице сайта","Отдельный пустой чекбокс со ссылкой на полный текст согласия на обработку"],a:3,
+  n:"ст. 9 152-ФЗ в ред. 156-ФЗ; слайд 34",
+  e:"Согласие оформляется отдельно от иной информации и документов, отметку ставит сам пользователь."},
+ {q:"Какой минимальный контраст обычного текста требует WCAG 2.2 на уровне AA?",
+  o:["2,0:1","3,0:1","4,5:1","7,0:1"],a:2,
+  n:"WCAG 2.2, критерий 1.4.3; слайды 41-42",
+  e:"4,5:1 для обычного текста; 3:1 допустимо для крупного текста, 7:1 – уровень AAA."},
+ {q:"Как с 1 марта 2026 года оформить кнопку «Get a quote» в русской версии сайта бюро?",
+  o:["«Рассчитать стоимость / Get a quote» тем же шрифтом","«Гет э квоут» – транслитерацией, тем же шрифтом","«Get a quote» с русской подсказкой при наведении","«GET A QUOTE» крупно, а русский перевод мелко в подвале"],a:0,
+  n:"168-ФЗ; слайды 39-40",
+  e:"Транслитерация не считается переводом. Русский текст идёт первым, иностранный – равнозначный дубль тем же шрифтом и размером."}
+];
+const L='абвг';
+(function(){
+  const list=document.getElementById('quizList'), score=document.getElementById('quizScore'), prog=document.getElementById('quizProg');
+  let answered=0, right=0;
+  function upd(){ score.textContent='Верно: '+right+' из '+QUIZ.length+(answered<QUIZ.length?' · отвечено '+answered:''); prog.style.width=(answered/QUIZ.length*100)+'%'; }
+  function render(){
+    list.innerHTML=''; answered=0; right=0;
+    QUIZ.forEach((it,i)=>{
+      const li=document.createElement('li'); li.className='qq';
+      let h='<p>'+it.q+'</p>';
+      it.o.forEach((o,j)=>{ h+='<label><input type="radio" name="q'+i+'" value="'+j+'"><span>'+L[j]+') '+o+'</span></label>'; });
+      h+='<div class="ex"></div>';
+      li.innerHTML=h; list.appendChild(li);
+      li.querySelectorAll('input').forEach(inp=>inp.addEventListener('change',()=>{
+        if(li.classList.contains('done')) return;
+        li.classList.add('done'); answered++;
+        const v=+inp.value, labels=li.querySelectorAll('label');
+        labels[it.a].classList.add('right');
+        const ok=v===it.a; if(ok) right++; else labels[v].classList.add('wrong');
+        li.querySelectorAll('input').forEach(x=>x.disabled=true);
+        const ex=li.querySelector('.ex');
+        ex.innerHTML='<b>'+(ok?'Верно.':'Неверно. Правильный ответ – '+L[it.a]+'.')+'</b> '+it.e+' <i>('+it.n+')</i>';
+        ex.classList.add('show'); upd();
+      }));
+    });
+    upd();
+  }
+  render();
+  document.getElementById('quizReset').onclick=render;
+  const key=document.getElementById('quizKey');
+  if(key) QUIZ.forEach((it,i)=>{ const tr=document.createElement('tr'); tr.innerHTML='<td class="n">'+(i+1)+'</td><td><b>'+L[it.a]+')</b> '+it.o[it.a]+'</td><td>'+it.n+'</td>'; key.appendChild(tr); });
+})();
+
+/* ---------- ТАЙМЕР (только у преподавателя) ---------- */
+(function(){
+  const box=document.getElementById('timer'); if(!box) return;
+  const val=document.getElementById('tVal'),nm=document.getElementById('tName'),pb=document.getElementById('tPause');
+  let left=0,iv=null,paused=false;
+  const fmt=s=>{const a=Math.abs(s);return (s<0?'+':'')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0')};
+  function tick(){ if(paused) return; left--; val.textContent=fmt(left); box.classList.toggle('over',left<0); }
+  document.querySelectorAll('[data-timer]').forEach(b=>b.addEventListener('click',()=>{
+    left=+b.dataset.timer*60; nm.textContent=b.dataset.name; paused=false; pb.textContent='Пауза';
+    val.textContent=fmt(left); box.classList.remove('over'); box.style.display='block';
+    clearInterval(iv); iv=setInterval(tick,1000);
+  }));
+  pb.onclick=()=>{paused=!paused; pb.textContent=paused?'Дальше':'Пауза';};
+  document.getElementById('tStop').onclick=()=>{clearInterval(iv); box.style.display='none';};
+})();
+
+
+</script>
+</body>
+</html>
